@@ -1,0 +1,23 @@
+{
+  "name": "dark-pulse-ns160",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "DARK PULSE — Interactive 3D Cinematic Experience for the 2025 Bajaj Pulsar NS160 Ebony Black",
+  "scripts": {
+    "postinstall": "node scripts/setup-assets.mjs",
+    "setup": "node scripts/setup-assets.mjs",
+    "dev": "vite --open",
+    "build": "vite build",
+    "preview": "vite preview --open",
+    "verify": "node scripts/verify-project.mjs"
+  },
+  "dependencies": {
+    "gsap": "^3.12.7",
+    "lenis": "^1.1.20",
+    "three": "^0.172.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.11"
+  }
+}

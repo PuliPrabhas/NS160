@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050608" />
+  <title>DARK PULSE — AP 40 LM 5921 · 2025 Pulsar NS160</title>
+  <meta name="description" content="Mobile-first interactive 3D cinematic experience of the 2025 Bajaj Pulsar NS160 Ebony Black (AP 40 LM 5921)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <!-- Preloader Curtain -->
+  <div id="preloader" class="preloader" aria-live="polite">
+    <div class="preloader__inner">
+      <div class="preloader__eyebrow">2025 PULSAR NS160 · AP 40 LM 5921</div>
+      <div class="preloader__title">DARK PULSE</div>
+      <div class="preloader__bar-track">
+        <div id="preloader-bar" class="preloader__bar-fill"></div>
+      </div>
+      <div class="preloader__meta">
+        <span id="preloader-status">Initializing studio pipeline</span>
+        <span id="preloader-pct">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Persistent Fixed WebGL Stage -->
+  <div id="webgl-stage" class="webgl-stage">
+    <canvas id="scene-canvas"></canvas>
+    <div class="vignette-overlay"></div>
+    <div class="film-grain"></div>
+    <div id="callout-layer" class="callout-layer" aria-hidden="true"></div>
+  </div>
+
+  <!-- Minimal Automotive Top Navigation HUD -->
+  <header class="top-hud">
+    <div class="top-hud__brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">DARK PULSE</span>
+      <span class="brand-sep">/</span>
+      <span class="brand-model">AP 40 LM 5921</span>
+    </div>
+
+    <div class="top-hud__controls">
+      <button id="btn-audio" class="hud-pill" type="button" title="Toggle engine audio">
+        <span class="hud-pill__dot" id="audio-dot"></span>
+        <span>SOUND</span>
+      </button>
+      <button id="btn-quality" class="hud-pill hud-pill--desktop-only" type="button" title="Switch graphics quality profile">
+        <span id="quality-label">AUTO</span>
+      </button>
+      <button id="btn-compare" class="hud-pill hud-pill--accent" type="button" title="Compare Ebony Black vs Original Red GLB">
+        <span>EBONY</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Desktop Vertical Chapter Rail -->
+  <nav class="chapter-rail" aria-label="Experience Chapters">
+    <button class="chapter-rail__item is-active" data-chapter="0" type="button">
+      <span class="rail-num">01</span>
+      <span class="rail-label">Awakening</span>
+    </button>
+    <button class="chapter-rail__item" data-chapter="1" type="button">
+      <span class="rail-num">02</span>
+      <span class="rail-label">Ignition</span>
+    </button>
+    <button class="chapter-rail__item" data-chapter="2" type="button">
+      <span class="rail-num">03</span>
+      <span class="rail-label">Form</span>
+    </button>
+    <button class="chapter-rail__item" data-chapter="3" type="button">
+      <span class="rail-num">04</span>
+      <span class="rail-label">Mechanical</span>
+    </button>
+    <button class="chapter-rail__item" data-chapter="4" type="button">
+      <span class="rail-num">05</span>
+      <span class="rail-label">Pulse Field</span>
+    </button>
+    <button class="chapter-rail__item" data-chapter="5" type="button">
+      <span class="rail-num">06</span>
+      <span class="rail-label">Garage</span>
+    </button>
+    <div class="chapter-rail__track">
+      <div id="scroll-progress-bar" class="chapter-rail__fill"></div>
+    </div>
+  </nav>
+
+  <!-- Mobile Top Scroll Progress Hairline -->
+  <div class="mobile-progress-track" aria-hidden="true">
+    <div id="mobile-progress-fill" class="mobile-progress-fill"></div>
+  </div>
+
+  <!-- Scroll-Driven Story Chapters (Fixed-Bottom Crossfade on Mobile, Editorial Flow on Desktop) -->
+  <main id="scroll-container" class="scroll-container">
+    <!-- Chapter 1: Awakening -->
+    <section class="chapter chapter--hero is-current" data-chapter-index="0" id="chapter-awakening">
+      <div class="chapter__content chapter__content--bottom-left">
+        <p class="eyebrow">2025 EBONY BLACK · AP 40 LM 5921</p>
+        <h1 class="display-title">DARK PULSE</h1>
+        <p class="hero-tagline">Born to break the silence.</p>
+        <div class="scroll-cue">
+          <span class="scroll-cue__line"></span>
+          <span class="scroll-cue__text">SWIPE UP OR TAP CHAPTERS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 2: Ignition -->
+    <section class="chapter" data-chapter-index="1" id="chapter-ignition">
+      <div class="chapter__content chapter__content--left">
+        <p class="eyebrow">02 / IGNITION</p>
+        <h2 class="chapter-title">Thunder-Shaped<br />LED Signature</h2>
+        <p class="chapter-copy">
+          Twin thunderbolt DRLs frame the sculpted LED headlamp above the 3D-embossed AP 40 LM 5921 front plate.
+        </p>
+        <div class="spec-strip">
+          <div class="spec-item">
+            <span class="spec-item__label">OPTICS</span>
+            <span class="spec-item__value">Full LED + DRLs</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-item__label">CLUSTER</span>
+            <span class="spec-item__value">Bluetooth Digital</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 3: Form in Motion -->
+    <section class="chapter" data-chapter-index="2" id="chapter-form">
+      <div class="chapter__content chapter__content--right">
+        <p class="eyebrow">03 / FORM IN MOTION</p>
+        <h2 class="chapter-title">Obsidian Surface.<br />Brushed 160 Identity.</h2>
+        <p class="chapter-copy">
+          Deep Ebony Black bodywork with crimson tank accents and metallic silver-grey 160 badging.
+        </p>
+        <div class="spec-strip">
+          <div class="spec-item">
+            <span class="spec-item__label">FINISH</span>
+            <span class="spec-item__value">Ebony + Crimson</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-item__label">BADGING</span>
+            <span class="spec-item__value">Metallic Silver 160</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 4: Mechanical DNA -->
+    <section class="chapter chapter--tall" data-chapter-index="3" id="chapter-mechanical">
+      <div class="chapter__content chapter__content--left">
+        <p class="eyebrow">04 / MECHANICAL DNA</p>
+        <h2 class="chapter-title">160.3cc Precision.<br />Perimeter Rigidity.</h2>
+        <p class="chapter-copy">
+          Oil-cooled 4-valve engine in a graphite perimeter frame with crimson Nitrox monoshock and dual-channel ABS.
+        </p>
+        <div class="spec-grid">
+          <div class="spec-item">
+            <span class="spec-item__label">ENGINE</span>
+            <span class="spec-item__value">160.3 cc FI</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-item__label">POWER</span>
+            <span class="spec-item__value">17.2 PS</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-item__label">TORQUE</span>
+            <span class="spec-item__value">14.6 Nm</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-item__label">CHASSIS</span>
+            <span class="spec-item__value">USD / Nitrox</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 5: Pulse Field + Interactive Throttle -->
+    <section class="chapter chapter--interactive" data-chapter-index="4" id="chapter-pulse">
+      <div class="chapter__content chapter__content--bottom-center">
+        <p class="eyebrow">05 / FEEL THE PULSE</p>
+        <h2 class="chapter-title chapter-title--compact">Kinetic Slipstream</h2>
+        <p class="chapter-copy chapter-copy--center">
+          Hold the throttle below (or <kbd>SPACE</kbd>) to rev the engine and ignite orbital rings.
+        </p>
+
+        <div class="throttle-console">
+          <div class="rpm-header-row">
+            <div class="rpm-readout">
+              <span class="rpm-readout__num" id="rpm-value">1,400</span>
+              <span class="rpm-readout__unit">RPM</span>
+            </div>
+            <div class="abs-modes" id="abs-modes" role="group" aria-label="2025 NS160 ABS Modes">
+              <button class="mode-chip is-active" data-mode="road" type="button">ROAD</button>
+              <button class="mode-chip" data-mode="rain" type="button">RAIN</button>
+              <button class="mode-chip" data-mode="offroad" type="button">OFF-ROAD</button>
+            </div>
+          </div>
+          <div class="rpm-bar">
+            <div id="rpm-bar-fill" class="rpm-bar__fill"></div>
+          </div>
+          <button id="btn-throttle" class="throttle-btn" type="button">
+            <span class="throttle-btn__ring"></span>
+            <span class="throttle-btn__text">HOLD TO REV</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 6: Interactive Garage & Finale -->
+    <section class="chapter chapter--garage" data-chapter-index="5" id="chapter-garage">
+      <div class="garage-header">
+        <p class="eyebrow">06 / INTERACTIVE GARAGE</p>
+        <h2 class="chapter-title chapter-title--compact">360° Studio Inspection</h2>
+        <p class="garage-hint">Drag bike to orbit · Pinch to zoom</p>
+      </div>
+
+      <div class="garage-dock" id="garage-dock">
+        <!-- Mobile-only Segmented Tab Switcher (keeps Garage dock ultra-compact!) -->
+        <div class="garage-tabs" id="garage-tabs" role="tablist">
+          <button class="garage-tab is-active" data-tab="camera" type="button">CAMERA</button>
+          <button class="garage-tab" data-tab="light" type="button">LIGHT</button>
+          <button class="garage-tab" data-tab="studio" type="button">STUDIO</button>
+        </div>
+
+        <div class="dock-group is-tab-active" data-tab-panel="camera">
+          <span class="dock-label">CAMERA</span>
+          <div class="dock-buttons" id="camera-presets">
+            <button class="dock-btn is-active" data-preset="hero" type="button">Hero 3/4</button>
+            <button class="dock-btn" data-preset="headlight" type="button">DRLs</button>
+            <button class="dock-btn" data-preset="decal160" type="button">160 Decal</button>
+            <button class="dock-btn" data-preset="engine" type="button">Engine</button>
+            <button class="dock-btn" data-preset="shock" type="button">Nitrox</button>
+            <button class="dock-btn" data-preset="plate" type="button">AP 40 Plate</button>
+          </div>
+        </div>
+
+        <div class="dock-group" data-tab-panel="light">
+          <span class="dock-label">LIGHT</span>
+          <div class="dock-buttons" id="lighting-presets">
+            <button class="dock-btn is-active" data-light="studio" type="button">Dark Studio</button>
+            <button class="dock-btn" data-light="hdri" type="button">Photo HDRI</button>
+            <button class="dock-btn" data-light="sunset" type="button">Rim Warmth</button>
+            <button class="dock-btn" data-light="daylight" type="button">Showroom</button>
+          </div>
+        </div>
+
+        <div class="dock-group dock-group--actions" data-tab-panel="studio">
+          <span class="dock-label">STUDIO</span>
+          <div class="dock-buttons">
+            <button id="btn-spin-toggle" class="dock-btn" type="button">360° Spin: OFF</button>
+            <button id="btn-drl-toggle" class="dock-btn is-active" type="button">DRLs: ON</button>
+            <button id="btn-anim-toggle" class="dock-btn" type="button">GLB FX: OFF</button>
+            <button id="btn-snapshot" class="dock-btn" type="button">Snap PNG</button>
+            <button id="btn-replay" class="dock-btn dock-btn--primary" type="button">Replay</button>
+          </div>
+        </div>
+
+        <footer class="finale-footer">
+          <span class="finale-footer__id">DARK PULSE · AP 40 LM 5921</span>
+          <span id="fps-readout" class="fps-readout">-- FPS</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Native Bottom Chapter Navigation Bar -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Chapter Navigation">
+    <button class="mobile-nav__btn is-active" data-chapter="0" type="button">01</button>
+    <button class="mobile-nav__btn" data-chapter="1" type="button">02</button>
+    <button class="mobile-nav__btn" data-chapter="2" type="button">03</button>
+    <button class="mobile-nav__btn" data-chapter="3" type="button">04</button>
+    <button class="mobile-nav__btn" data-chapter="4" type="button">REV</button>
+    <button class="mobile-nav__btn" data-chapter="5" type="button">360°</button>
+  </nav>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

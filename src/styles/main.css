@@ -1,0 +1,1135 @@
+:root {
+  --bg: #050608;
+  --surface: rgba(13, 16, 23, 0.86);
+  --surface-strong: rgba(10, 12, 18, 0.92);
+  --border: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --text: #f5f7fb;
+  --text-muted: #9fa8b8;
+  --crimson: #d81826;
+  --crimson-soft: rgba(216, 24, 38, 0.24);
+  --font-display: 'Syne', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background: var(--bg);
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  touch-action: pan-y;
+}
+
+/* Preloader */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #040507;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.preloader__inner {
+  width: min(360px, 100%);
+}
+
+.preloader__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.preloader__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 10vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin-bottom: 1.1rem;
+}
+
+.preloader__bar-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  border-radius: 99px;
+  margin-bottom: 0.6rem;
+}
+
+.preloader__bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #ffffff, var(--crimson));
+  transition: width 0.25s ease-out;
+}
+
+.preloader__meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* Fixed Fullscreen WebGL Stage */
+.webgl-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.webgl-stage.is-interactive {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+
+.webgl-stage.is-interactive:active {
+  cursor: grabbing;
+}
+
+#scene-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.vignette-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 6, 8, 0.42) 0%,
+    rgba(5, 6, 8, 0) 16%,
+    rgba(5, 6, 8, 0) 56%,
+    rgba(5, 6, 8, 0.85) 82%,
+    rgba(5, 6, 8, 0.98) 100%
+  );
+}
+
+.film-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.02;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.5) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* 3D-Anchored Mechanical Callouts (Desktop Only) */
+.callout-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.callout-pin {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  align-items: center;
+  will-change: transform, opacity;
+  transition: opacity 0.2s ease;
+}
+
+.callout-pin__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--crimson);
+  box-shadow: 0 0 0 4px rgba(216, 24, 38, 0.26);
+  transform: translate(-50%, -50%);
+}
+
+.callout-pin__stem {
+  width: 30px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.callout-pin__card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0.45rem 0.7rem;
+  background: rgba(8, 10, 14, 0.9);
+  border: 1px solid var(--border);
+  border-left: 2px solid var(--crimson);
+}
+
+.callout-pin__card strong {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--text);
+}
+
+.callout-pin__card span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+/* Mobile Top Scroll Progress Hairline */
+.mobile-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.mobile-progress-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, #ffffff 0%, var(--crimson) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+/* =========================================================================
+   v4.0 NATIVE MOBILE APP UI (< 840px)
+   - Floating glassmorphic top pill header
+   - Top 56% = 100% pure unobstructed 3D motorcycle showcase
+   - Fixed bottom crossfading luxury card (ZERO text ever scrolls over bike!)
+   - Native bottom 6-chapter thumb nav bar (01 · 02 · 03 · 04 · REV · 360°)
+   ========================================================================= */
+.top-hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: calc(0.65rem + var(--safe-top)) 0.85rem 0.5rem;
+  pointer-events: none;
+}
+
+.top-hud__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0 0.85rem;
+  min-height: 36px;
+  border-radius: 999px;
+  background: rgba(12, 15, 22, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.brand-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--crimson);
+  box-shadow: 0 0 8px rgba(216, 24, 38, 0.7);
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.brand-sep,
+.brand-model {
+  display: none;
+  color: var(--text-muted);
+}
+
+.top-hud__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  pointer-events: auto;
+}
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.36rem;
+  padding: 0 0.8rem;
+  min-height: 36px;
+  border-radius: 999px;
+  background: rgba(12, 15, 22, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.hud-pill--desktop-only {
+  display: none;
+}
+
+.hud-pill--accent {
+  border-color: rgba(216, 24, 38, 0.7);
+  background: rgba(216, 24, 38, 0.18);
+}
+
+.hud-pill__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #677082;
+}
+
+.hud-pill__dot.is-on {
+  background: var(--crimson);
+  box-shadow: 0 0 8px var(--crimson);
+}
+
+.chapter-rail {
+  display: none;
+}
+
+/* Invisible Native Scroll Track on Mobile — Drives 3D Camera Smoothly */
+.scroll-container {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+
+.scroll-container.is-garage-passthrough {
+  pointer-events: none;
+}
+
+.chapter {
+  height: 100svh;
+  position: relative;
+}
+
+.chapter--tall {
+  height: 115svh;
+}
+
+/* FIXED BOTTOM CROSSFADE DRAWER ON MOBILE:
+   Text NEVER scrolls across the motorcycle! Only the active chapter fades cleanly into place. */
+.chapter__content {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: calc(4.15rem + var(--safe-bottom));
+  z-index: 25;
+  padding: 0.95rem 1.05rem;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(16, 19, 28, 0.84) 0%, rgba(9, 11, 16, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.34s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chapter.is-current .chapter__content {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.chapter__content--bottom-center {
+  text-align: left;
+}
+
+/* Clean Mobile Typography */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--crimson);
+  margin-bottom: 0.25rem;
+}
+
+.display-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 9.8vw, 3rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: 0.03em;
+  margin-bottom: 0.25rem;
+}
+
+.hero-tagline {
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-bottom: 0.7rem;
+}
+
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.scroll-cue__line {
+  width: 22px;
+  height: 2px;
+  background: var(--crimson);
+}
+
+.scroll-cue__text {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  color: var(--text);
+}
+
+.chapter-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.28rem, 5.8vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.32rem;
+}
+
+.chapter-title br {
+  display: none;
+}
+
+.chapter-title--compact {
+  font-size: clamp(1.2rem, 5.2vw, 1.55rem);
+  margin-bottom: 0.22rem;
+}
+
+.chapter-copy {
+  font-size: 0.84rem;
+  line-height: 1.44;
+  color: var(--text-muted);
+  margin-bottom: 0.7rem;
+}
+
+.chapter-copy kbd {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.05rem 0.3rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+}
+
+/* Modern Mobile Pill-Badge Spec Chips */
+.spec-strip,
+.spec-grid {
+  display: flex;
+  gap: 0.45rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-top: 0.15rem;
+}
+
+.spec-strip::-webkit-scrollbar,
+.spec-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.spec-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+  flex-shrink: 0;
+  padding: 0.42rem 0.7rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.spec-item__label {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.13em;
+  color: var(--text-muted);
+}
+
+.spec-item__value {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* Chapter 5: Integrated Mobile Instrument Cluster + Tactile Rev Trigger */
+.throttle-console {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 100%;
+}
+
+.rpm-header-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.rpm-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 0.28rem;
+  font-family: var(--font-mono);
+}
+
+.rpm-readout__num {
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  min-width: 5ch;
+  line-height: 1;
+}
+
+.rpm-readout__unit {
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.abs-modes {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.mode-chip {
+  min-height: 30px;
+  padding: 0 0.52rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.mode-chip.is-active {
+  color: var(--text);
+  border-color: var(--crimson);
+  background: var(--crimson-soft);
+}
+
+.rpm-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.rpm-bar__fill {
+  width: 12%;
+  height: 100%;
+  background: linear-gradient(90deg, #cfd6e2 0%, #e02834 72%, #ff3b47 100%);
+}
+
+.throttle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(216, 24, 38, 0.28), rgba(216, 24, 38, 0.12));
+  border: 1.5px solid rgba(216, 24, 38, 0.85);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.throttle-btn.is-active {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  transform: scale(0.98);
+}
+
+.throttle-btn__ring {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+}
+
+/* Chapter 6: Ultra-Compact Tabbed Mobile Garage Sheet (75%+ Open 3D Canvas!) */
+.garage-header {
+  position: fixed;
+  top: calc(3.55rem + var(--safe-top));
+  left: 0.85rem;
+  right: 0.85rem;
+  z-index: 20;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.chapter--garage.is-current .garage-header {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.garage-header .eyebrow,
+.garage-header .chapter-title {
+  display: none;
+}
+
+.garage-hint {
+  display: inline-block;
+  padding: 0.28rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(12, 15, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.garage-dock {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: calc(4.15rem + var(--safe-bottom));
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.7rem 0.75rem 0.6rem;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(16, 19, 28, 0.86) 0%, rgba(9, 11, 16, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.34s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chapter--garage.is-current .garage-dock {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Segmented Tabs (Mobile Only) */
+.garage-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.28rem;
+  padding: 0.22rem;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.garage-tab {
+  min-height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.garage-tab.is-active {
+  background: var(--crimson);
+  color: #ffffff;
+}
+
+/* On Mobile, show ONLY the selected Garage tab row */
+.dock-group {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+}
+
+.dock-group.is-tab-active {
+  display: flex;
+}
+
+.dock-group::-webkit-scrollbar {
+  display: none;
+}
+
+.dock-label {
+  display: none;
+}
+
+.dock-buttons {
+  display: flex;
+  gap: 0.38rem;
+  flex-wrap: nowrap;
+}
+
+.dock-btn {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+  min-height: 38px;
+  padding: 0 0.85rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.dock-btn.is-active {
+  color: var(--text);
+  border-color: var(--crimson);
+  background: var(--crimson-soft);
+}
+
+.dock-btn--primary {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.dock-btn--primary:active,
+.dock-btn--primary:hover {
+  background: var(--crimson);
+  border-color: var(--crimson);
+}
+
+.finale-footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.fps-readout {
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* Native Mobile Floating Bottom Chapter Switcher Bar */
+.mobile-nav {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: calc(0.65rem + var(--safe-bottom));
+  z-index: 45;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.25rem;
+  padding: 0.28rem;
+  border-radius: 999px;
+  background: rgba(12, 15, 22, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.mobile-nav__btn {
+  min-height: 38px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.mobile-nav__btn.is-active {
+  background: var(--crimson);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(216, 24, 38, 0.45);
+}
+
+/* =========================================================================
+   DESKTOP & TABLET LANDSCAPE (>= 840px) — Full Cinematic Ducati/Lusion Layout
+   ========================================================================= */
+@media (min-width: 840px) {
+  .mobile-progress-track,
+  .mobile-nav,
+  .garage-tabs {
+    display: none;
+  }
+
+  .hud-pill--desktop-only {
+    display: inline-flex;
+  }
+
+  .vignette-overlay {
+    background: radial-gradient(
+      ellipse at 50% 44%,
+      rgba(5, 6, 8, 0) 42%,
+      rgba(4, 5, 7, 0.72) 100%
+    );
+  }
+
+  .top-hud {
+    padding: 1.2rem 2.25rem 1.6rem;
+    background: linear-gradient(180deg, rgba(5, 6, 8, 0.92) 0%, rgba(5, 6, 8, 0) 100%);
+  }
+
+  .top-hud__brand {
+    padding: 0;
+    min-height: auto;
+    border-radius: 0;
+    background: none;
+    border: none;
+    backdrop-filter: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+  }
+
+  .brand-sep,
+  .brand-model {
+    display: inline;
+  }
+
+  .top-hud__controls {
+    gap: 0.55rem;
+  }
+
+  .hud-pill {
+    border-radius: 2px;
+    padding: 0 0.85rem;
+    font-size: 0.68rem;
+    min-height: 36px;
+  }
+
+  .chapter-rail {
+    position: fixed;
+    right: 1.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding-right: 1rem;
+  }
+
+  .chapter-rail__item {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    opacity: 0.55;
+    transition: opacity 0.25s ease, color 0.25s ease;
+  }
+
+  .chapter-rail__item:hover,
+  .chapter-rail__item.is-active {
+    opacity: 1;
+    color: var(--text);
+  }
+
+  .chapter-rail__item.is-active .rail-num {
+    color: var(--crimson);
+  }
+
+  .rail-label {
+    display: none;
+  }
+
+  .chapter-rail__item:hover .rail-label,
+  .chapter-rail__item.is-active .rail-label {
+    display: inline;
+  }
+
+  .chapter-rail__track {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .chapter-rail__fill {
+    width: 100%;
+    height: 100%;
+    background: var(--crimson);
+    transform-origin: top center;
+    transform: scaleY(0);
+  }
+
+  .scroll-container {
+    pointer-events: none;
+  }
+
+  .chapter {
+    height: auto;
+    min-height: 125vh;
+    display: flex;
+    align-items: center;
+    padding: 5rem clamp(2.2rem, 6vw, 5.5rem);
+  }
+
+  .chapter--hero {
+    min-height: 110vh;
+    align-items: flex-end;
+    padding-bottom: 4.5rem;
+  }
+
+  .chapter--tall {
+    height: auto;
+    min-height: 165vh;
+  }
+
+  .chapter--interactive {
+    min-height: 125vh;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 3.5rem;
+  }
+
+  .chapter--garage {
+    min-height: 100vh;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5.5rem 2.25rem 2.2rem;
+  }
+
+  .chapter__content {
+    position: static;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin: 0;
+    max-width: 470px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    opacity: 0.35;
+    transform: translateY(16px);
+    pointer-events: none;
+  }
+
+  .chapter__content--right {
+    margin-left: auto;
+    margin-right: 4rem;
+  }
+
+  .chapter__content--bottom-center {
+    margin: 0 auto;
+    max-width: 540px;
+    text-align: center;
+    pointer-events: auto;
+  }
+
+  .display-title {
+    font-size: clamp(3.4rem, 7vw, 6.2rem);
+  }
+
+  .chapter-title {
+    font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+    margin-bottom: 0.85rem;
+  }
+
+  .chapter-title br {
+    display: inline;
+  }
+
+  .chapter-copy {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    margin-bottom: 1.25rem;
+  }
+
+  .spec-strip,
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.95rem 1.2rem;
+    overflow: visible;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .spec-item {
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    border: none;
+  }
+
+  .spec-item__label {
+    font-size: 0.64rem;
+  }
+
+  .spec-item__value {
+    font-size: 0.9rem;
+    white-space: normal;
+  }
+
+  .throttle-console {
+    width: min(380px, 100%);
+    margin: 0 auto;
+    padding: 1rem 1.15rem;
+    border-radius: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .garage-header {
+    position: static;
+    opacity: 1;
+    transform: none;
+    max-width: 520px;
+  }
+
+  .garage-header .eyebrow,
+  .garage-header .chapter-title {
+    display: block;
+  }
+
+  .garage-hint {
+    background: none;
+    border: none;
+    backdrop-filter: none;
+    padding: 0;
+  }
+
+  .garage-dock {
+    position: static;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    width: min(980px, 100%);
+    border-radius: 4px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    padding: 0.9rem 1.25rem;
+  }
+
+  .dock-group {
+    display: flex;
+    overflow: visible;
+  }
+
+  .dock-label {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+    color: var(--text-muted);
+    min-width: 48px;
+  }
+
+  .dock-buttons {
+    flex-wrap: wrap;
+  }
+
+  .dock-btn {
+    border-radius: 2px;
+    min-height: 36px;
+    padding: 0 0.75rem;
+    font-size: 0.68rem;
+  }
+
+  .callout-pin {
+    display: flex;
+  }
+}
